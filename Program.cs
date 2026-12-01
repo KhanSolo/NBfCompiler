@@ -1,5 +1,4 @@
 ﻿/*
-
     Brainfuck source
     ++++++++[>+++++++++.
 
@@ -22,12 +21,18 @@
 
 */
 
-string source = "+++>--[<+>]";
-
-var lexer = new Lexer(source);
-var tokens = lexer.Tokenize();
-
-foreach (var token in tokens)
+static class Program
 {
-    Console.WriteLine(token);
+    static void Main()
+    {
+        string source = "+++>--[<+>]";
+
+        var lexer = new Lexer(source);
+        var tokens = lexer.Tokenize();
+
+        foreach (var token in tokens)
+        {
+            Console.WriteLine(token);
+        }
+    }
 }
