@@ -7,11 +7,8 @@
 Я бы выбрал следующую модель выполнения:
 
     R12 — указатель на текущую ячейку Brainfuck.
-
     R13 — указатель на начало ленты.
-
     RAX, RCX, RDX — временные регистры.
-
     Лента — массив байтов размером, например, 30 000 ячеек.
 
 Пример соответствия:
@@ -124,3 +121,14 @@ void EmitLoopEnd()
     GetLastError: возвращает код ошибки Windows, если ошибка возникает при выполнении любой из выше перечисленных функций.
 
 */
+
+public sealed class X64CodeGenerator
+{
+    public byte[] Generate(IReadOnlyCollection<Instruction> instructions)
+    {
+        var machineCode = new byte[0];
+        // machine Code generation
+ 
+        return machineCode;
+    }
+}

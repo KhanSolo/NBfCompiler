@@ -21,18 +21,25 @@
 
 */
 
+
 static class Program
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string source = "+++>--[<+>]";
+        // string source = "+++>--[<+>]";
+        // var lexer = new Lexer(source);
+        // var tokens = lexer.Tokenize();
+        // foreach (var token in tokens)  
+        //     Console.WriteLine(token);
 
-        var lexer = new Lexer(source);
-        var tokens = lexer.Tokenize();
-
-        foreach (var token in tokens)
-        {
-            Console.WriteLine(token);
-        }
+        var source = File.ReadAllText(args[0]);
+        var tokens = new Lexer(source).Tokenize();
+        var instructions = new Parser(tokens).Parse();
+        instructions = new Optimizer().Optimize(instructions);
+        var machineCode = new X64CodeGenerator().Generate(instructions);
+        new PEWriter().Write(
+            "output.exe",
+            machineCode
+        );
     }
 }

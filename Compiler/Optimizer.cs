@@ -73,3 +73,12 @@ mov byte ptr [r12], 0
 Это значительно быстрее.
 
 */
+
+class Optimizer
+{
+    public IReadOnlyCollection<Instruction> Optimize(IReadOnlyCollection<Instruction> instructions)
+    {
+        // todo
+        return instructions;
+    }
+}
