@@ -1,0 +1,4 @@
+public readonly record struct Instruction(
+    OpCode Op,
+    int Operand
+);
