@@ -1,0 +1,1 @@
+dotnet run --project src/NBfCompiler/NBfCompiler.csproj -- src/NBfCompiler/samples/hello.bf

@@ -35,6 +35,7 @@ class Optimizer
 {
     public IReadOnlyCollection<Instruction> Optimize(IReadOnlyCollection<Instruction> instructions)
     {
+        using var _ = Logger.Measure();
         // todo
         return instructions;
     }

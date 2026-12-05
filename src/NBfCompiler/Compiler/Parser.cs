@@ -5,7 +5,8 @@ public sealed class Parser
 
     public IReadOnlyCollection<Instruction> Parse()
     {
-        // todo
+        using var _ = Logger.Measure();
+        
         var result = new List<Instruction>();
         var stack = new Stack<Token>();
 

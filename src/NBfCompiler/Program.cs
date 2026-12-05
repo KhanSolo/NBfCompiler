@@ -35,7 +35,14 @@ static class Program
             Console.WriteLine("Usage: nbfcompiler <input>.bf");
             return;
         }
-        var source = File.ReadAllText(args[0]);
+        
+        var inputFile = args[0];
+        if(!File.Exists(inputFile)) {
+            Console.WriteLine($"File not found: '{inputFile}'");
+            return;
+        }
+
+        var source = File.ReadAllText(inputFile);
         var tokens = new Lexer(source).Tokenize();
         var instructions = new Parser(tokens).Parse();
         instructions = new Optimizer().Optimize(instructions);

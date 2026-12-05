@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/NBfCompiler/NBfCompiler.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NBfCompiler.Tests/NBfCompiler.Tests.csproj" />
+  </Folder>
 </Solution>

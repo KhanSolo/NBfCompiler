@@ -1,5 +1,4 @@
 /*
-
 нужно разобраться со следующими структурами:
 
 Структура           Назначение
@@ -34,13 +33,13 @@ Section Headers     Описание секций
     Некоторые регистры являются non-volatile и должны сохраняться вызываемой функцией.
 
 Ошибки в соглашении о вызовах могут приводить к трудноуловимым падениям программы.
-
 */
 
 public sealed class PEWriter
 {
     public void Write(string outputFileName, byte[] machineCode)
     {
+        using var _ = Logger.Measure();
         // todo
     }
 }

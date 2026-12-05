@@ -103,9 +103,6 @@ void EmitLoopEnd()
 
 Это упрощённый псевдокод: тебе ещё понадобится хранить адрес начала цикла.
 
-
-
-
  todo: implement WinAPI functions:
 
     CreateFileA: открывает существующие файлы или создает новые
@@ -126,8 +123,10 @@ public sealed class X64CodeGenerator
 {
     public byte[] Generate(IReadOnlyCollection<Instruction> instructions)
     {
+        using var _ = Logger.Measure();
+
         var machineCode = new byte[0];
-        // machine Code generation
+        // todo machine Code generation
  
         return machineCode;
     }

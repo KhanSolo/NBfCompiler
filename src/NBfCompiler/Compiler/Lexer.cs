@@ -27,8 +27,9 @@ public sealed class Lexer
 
     public List<Token> Tokenize()
     {
-        var tokens = new List<Token>();
+        using var _ = Logger.Measure();
 
+        var tokens = new List<Token>();
         for (int i = 0; i < _source.Length; i++)
         {
             TokenType? type = _source[i] switch // parse by a single char
