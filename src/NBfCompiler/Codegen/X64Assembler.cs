@@ -23,31 +23,35 @@
 
 public sealed class X64Assembler
 {
-    public void Mov(Register r, int op)
-    {        
-    }
-    
-    public void Add(Register r, int op)
-    {        
-    }
-
-    public void Cmp(Register r, int op)
-    {        
-    }
+    public void Mov(Register r, int op) { }    
+    public void Add(Register r, int op) { }
+    public void Cmp(Register r, int op) { }
 
     public Label CreateLabel()
     {
         return new Label();
     }
 
-    public void Label(Label label)
+    public void Bind(Label label)
     {
         // Устанавливаем текущую позицию метки
     }
+
+    public void Inc(Register register) { }
+
+    public void Dec(Register register) { }
+
+    public void Ret() { }
 
     public void Jmp(Label label)
     {
         // Генерируем переход
         // Сохраняем позицию displacement для последующего исправления
     }
+
+    public void Je(Label label) { }
+
+    public void Jne(Label label) { }
+
+    public byte[] ToArray() { return default; }
 }
