@@ -31,7 +31,10 @@ static class Program
         // var tokens = lexer.Tokenize();
         // foreach (var token in tokens)  
         //     Console.WriteLine(token);
-
+        if(args.Length != 1) {
+            Console.WriteLine("Usage: nbfcompiler <input>.bf");
+            return;
+        }
         var source = File.ReadAllText(args[0]);
         var tokens = new Lexer(source).Tokenize();
         var instructions = new Parser(tokens).Parse();

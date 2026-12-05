@@ -1,54 +1,12 @@
 /*
-
 После того как компилятор начнёт работать, можно реализовать несколько интересных оптимизаций.
 
-Оптимизация
-	
-
-Пример
-	
-
-Результат
-
-Constant folding
-	
-
-+++++
-	
-
-Add(5)
-
-Pointer folding
-	
-
->>>>
-	
-
-MovePointer(4)
-
-Zeroing loop
-	
-
-[-]
-	
-
-ClearCell
-
-Multiplication loop
-	
-
-[->++<]
-	
-
-MultiplyCell(2)
-
-Dead code elimination
-	
-
-+-
-	
-
-Удаление операций
+Оптимизация             Пример      Результат
+Constant folding        +++++       Add(5)
+Pointer folding         >>>>        MovePointer(4)
+Zeroing loop            [-]         ClearCell
+Multiplication loop     [->++<]     MultiplyCell(2)
+Dead code elimination   +-          Удаление операций
 
 Особенно интересен пример:
 brainfuck
@@ -71,7 +29,6 @@ asm
 mov byte ptr [r12], 0
 
 Это значительно быстрее.
-
 */
 
 class Optimizer

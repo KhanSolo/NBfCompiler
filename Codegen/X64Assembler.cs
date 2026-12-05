@@ -1,4 +1,6 @@
 /*
+    It provides API for coding instructions x86 64
+
         An example of usage:
 
     assembler.Mov(Register.Rax, 10);
@@ -18,3 +20,34 @@
 // Relative jumps;
 // Work with registers
 // Work with memory
+
+public sealed class X64Assembler
+{
+    public void Mov(Register r, int op)
+    {        
+    }
+    
+    public void Add(Register r, int op)
+    {        
+    }
+
+    public void Cmp(Register r, int op)
+    {        
+    }
+
+    public Label CreateLabel()
+    {
+        return new Label();
+    }
+
+    public void Label(Label label)
+    {
+        // Устанавливаем текущую позицию метки
+    }
+
+    public void Jmp(Label label)
+    {
+        // Генерируем переход
+        // Сохраняем позицию displacement для последующего исправления
+    }
+}
