@@ -8,54 +8,60 @@ public sealed class Parser
         using var _ = Logger.Measure();
         
         var result = new List<Instruction>();
-        var stack = new Stack<Token>();
+        var loopStack = new Stack<int>(); // index for binding start and end
 
         foreach(var token in _tokens)
         {
-            var p = token.Position;
+            var pos = token.Position;
             switch (token.Type)
             {
                 case TokenType.MoveRight:
-                result.Add(new(OpCode.MovePointer, 1, p));
+                result.Add(new(OpCode.MovePointer, 1, pos));
                 break;
 
                 case TokenType.MoveLeft:
-                result.Add(new(OpCode.MovePointer, -1, p));
+                result.Add(new(OpCode.MovePointer, -1, pos));
                 break;
 
                 case TokenType.Increment:
-                result.Add(new(OpCode.Add, 1, p));
+                result.Add(new(OpCode.Add, 1, pos));
                 break;
 
                 case TokenType.Decrement:
-                result.Add(new(OpCode.Add, -1, p));
+                result.Add(new(OpCode.Add, -1, pos));
                 break;
 
                 case TokenType.Output:
-                result.Add(new(OpCode.Output, 0, p));
+                result.Add(new(OpCode.Output, 0, pos));
                 break;
 
                 case TokenType.Input:
-                result.Add(new(OpCode.Input, 0, p));
+                result.Add(new(OpCode.Input, 0, pos));
                 break;
 
                 case TokenType.LoopStart:
-                stack.Push(token);
-                result.Add(new(OpCode.LoopStart, 0, p));
+                loopStack.Push(result.Count);
+                result.Add(new(OpCode.LoopStart, 0, pos));
                 break;
 
                 case TokenType.LoopEnd:
-                if(stack.Count is 0) throw new ParseException("Have not found [ before ]", p);
-                stack.Pop();
-                result.Add(new(OpCode.LoopEnd, 0, p));
+                if(loopStack.Count is 0) throw new ParseException("Have not found [ before ]", pos);
+                var start = loopStack.Pop();
+                var end = result.Count;
+                result[start] = result[start] with
+                {
+                    JumpTarget = end,
+                };
+                result.Add(new(OpCode.LoopEnd, 0, pos, start));
                 break;
             }
         }
 
-        if (stack.Count > 0)
+        if (loopStack.Count > 0)
         {
-            var token = stack.Peek();
-            throw new ParseException("Unclosed [ has been found", token.Position);
+            var index = loopStack.Peek();
+            var token = result[index];
+            throw new ParseException("Unclosed [ has been found", token.TokenPosition);
         }
 
         return result;
