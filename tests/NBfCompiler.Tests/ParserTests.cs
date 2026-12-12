@@ -31,6 +31,28 @@ public sealed class ParserTests
 
         Assert.Equal(expected, instructions);
     }
+    
+    [Fact]
+    public void Parse_AllCommandsWithComments_ReturnsExpectedInstructions()
+    {
+        const string source = "test><+-.,[internal]";
+
+        var instructions = Parse(source).ToArray();
+
+        Instruction[] expected =
+        [
+            new(OpCode.MovePointer,  1, 4),
+            new(OpCode.MovePointer, -1, 5),
+            new(OpCode.Add,          1, 6),
+            new(OpCode.Add,         -1, 7),
+            new(OpCode.Output,       0, 8),
+            new(OpCode.Input,        0, 9),
+            new(OpCode.LoopStart,    0, 10, 7), // start refers to end
+            new(OpCode.LoopEnd,      0, 19, 6), // end refers to start
+        ];
+
+        Assert.Equal(expected, instructions);
+    }
 
     [Fact]
     public void Parse_EmptySource_ReturnsEmptyCollection()

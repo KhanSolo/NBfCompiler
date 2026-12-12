@@ -31,12 +31,21 @@ mov byte ptr [r12], 0
 Это значительно быстрее.
 */
 
-class Optimizer
+public sealed class Optimizer
 {
-    public IReadOnlyCollection<Instruction> Optimize(IReadOnlyCollection<Instruction> instructions)
+    readonly InstructionFolding _folding = new();
+    readonly JumpTargetResolver _jumpResolver = new();
+
+    public List<Instruction> Optimize(List<Instruction> instructions)
     {
         using var _ = Logger.Measure();
         // todo
-        return instructions;
+        var result = instructions;
+        result = _folding.Optimize(result);
+        // DeadCodeElimination.Eliminate(result);
+        // ZeroingCodeOptimization.Remove(result);
+        result = _jumpResolver.Resolve(result);
+
+        return result;
     }
 }

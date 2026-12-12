@@ -1,22 +1,23 @@
 public enum OpCode
 {
-    // >         Увеличить указатель
-    // <         Уменьшить указатель
+    Nop         = 0,
+    // >         Increase pointer
+    // <         Decrease pointer
     MovePointer,
 
-    // +         Увеличить ячейку
-    // -         Уменьшить ячейку
+    // +         Increase value in a cell
+    // -         Decrease value in a cell
     Add,
 
-    // .         Вывести символ
+    // .         Output a char
     Output,
 
-    // ,         Прочитать символ
+    // ,         Read a char
     Input,
 
-    // [         Начало цикла
+    // [         Loop start
     LoopStart,
 
-    // ]         Конец цикла
+    // ]         Loop end
     LoopEnd
 }

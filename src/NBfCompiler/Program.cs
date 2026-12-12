@@ -18,19 +18,14 @@
     Формирование Windows PE32+ файла
 
     Windows x64 .exe
-
 */
 
+//#define  DEBUG
 
 static class Program
 {
     static void Main(string[] args)
     {
-        // string source = "+++>--[<+>]";
-        // var lexer = new Lexer(source);
-        // var tokens = lexer.Tokenize();
-        // foreach (var token in tokens)  
-        //     Console.WriteLine(token);
         if(args.Length != 1) {
             Console.WriteLine("Usage: nbfcompiler <input>.bf");
             return;
@@ -41,15 +36,36 @@ static class Program
             Console.WriteLine($"File not found: '{inputFile}'");
             return;
         }
+        WriteLine("inputFile:", inputFile);
 
         var source = File.ReadAllText(inputFile);
+        WriteLine("source:", source);
+
         var tokens = new Lexer(source).Tokenize();
+        WriteLine("tokens:", string.Join(Environment.NewLine, tokens.Select(t=>t.ToString())));
+      
         var instructions = new Parser(tokens).Parse();
+        WriteLine("Parser instructions:", string.Join(Environment.NewLine, instructions.Select(t=>t.ToString())));
+
         instructions = new Optimizer().Optimize(instructions);
+        WriteLine("Optimizer instructions:", string.Join(Environment.NewLine, instructions.Select(t=>t.ToString())));
+
         var machineCode = new X64CodeGenerator().Generate(instructions);
+        WriteLine("X64CodeGenerator machineCode:", string.Join(' ', machineCode.Select(t=>t.ToString())));
+
         new PEWriter().Write(
             "output.exe",
             machineCode
         );
+    }
+
+    private static void WriteLine(string step, string? str = null)
+    {
+#if DEBUG
+        Console.WriteLine("--------------------");
+        Console.WriteLine(step);
+        Console.WriteLine(str ?? "NotImplemented");
+        Console.WriteLine("--------------------");
+#endif  
     }
 }

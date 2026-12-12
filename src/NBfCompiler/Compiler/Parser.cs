@@ -3,7 +3,7 @@ public sealed class Parser
     private readonly IReadOnlyCollection<Token> _tokens;
     public Parser(IReadOnlyCollection<Token> tokens) => _tokens = tokens;    
 
-    public IReadOnlyCollection<Instruction> Parse()
+    public List<Instruction> Parse()
     {
         using var _ = Logger.Measure();
         
@@ -50,7 +50,7 @@ public sealed class Parser
                 var end = result.Count;
                 result[start] = result[start] with
                 {
-                    JumpTarget = end,
+                    JumpTarget = end, // index in an output list of operators
                 };
                 result.Add(new(OpCode.LoopEnd, 0, pos, start));
                 break;
