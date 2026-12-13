@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch NBfCompiler",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/src/NBfCompiler/NBfCompiler.csproj",
+            "args": [
+                "${workspaceFolder}/src/NBfCompiler/Samples/hello.bf"
+            ]
+        }
+    ]
+}
