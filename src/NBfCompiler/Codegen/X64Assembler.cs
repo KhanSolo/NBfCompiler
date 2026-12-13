@@ -20,6 +20,7 @@
 // Relative jumps;
 // Work with registers
 // Work with memory
+namespace NBfCompiler.Codegen;
 
 public sealed class X64Assembler
 {

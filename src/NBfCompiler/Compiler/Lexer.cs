@@ -1,3 +1,7 @@
+using NBfCompiler.Loggers;
+
+namespace NBfCompiler.Compiler;
+
 public enum TokenType
 {
     MoveRight,

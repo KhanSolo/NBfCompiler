@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
+namespace NBfCompiler.Loggers;
+
 public static class Logger
 {
     public static IDisposable Measure([CallerMemberName] string callerName = "")

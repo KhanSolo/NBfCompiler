@@ -1,3 +1,5 @@
+namespace NBfCompiler.IR;
+
 public readonly record struct Instruction(
     /// <summary>
     /// Opcode of an operator

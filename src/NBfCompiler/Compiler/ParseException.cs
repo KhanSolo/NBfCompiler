@@ -1,3 +1,5 @@
+namespace NBfCompiler.Compiler;
+
 public sealed class ParseException : Exception
 {
     public int Position { get; }

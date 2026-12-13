@@ -1,3 +1,5 @@
+namespace NBfCompiler.IR;
+
 public enum OpCode
 {
     Nop         = 0,

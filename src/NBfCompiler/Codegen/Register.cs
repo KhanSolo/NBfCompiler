@@ -1,3 +1,5 @@
+namespace NBfCompiler.Codegen;
+
 // These values ​​correspond directly to register codes in x86-64 machine instructions.
 public enum Register
 {

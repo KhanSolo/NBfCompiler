@@ -20,7 +20,11 @@
     Windows x64 .exe
 */
 
-//#define  DEBUG
+using NBfCompiler.Codegen;
+using NBfCompiler.Compiler;
+using NBfCompiler.PE;
+
+namespace NBfCompiler;
 
 static class Program
 {

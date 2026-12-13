@@ -118,6 +118,10 @@ void EmitLoopEnd()
     GetLastError: возвращает код ошибки Windows, если ошибка возникает при выполнении любой из выше перечисленных функций.
 
 */
+using NBfCompiler.IR;
+using NBfCompiler.Loggers;
+
+namespace NBfCompiler.Codegen;
 
 public sealed class X64CodeGenerator
 {

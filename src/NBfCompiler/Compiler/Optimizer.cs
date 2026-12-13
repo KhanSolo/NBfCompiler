@@ -30,6 +30,11 @@ mov byte ptr [r12], 0
 
 Это значительно быстрее.
 */
+using NBfCompiler.IR;
+using NBfCompiler.Loggers;
+using NBfCompiler.Optimization;
+
+namespace NBfCompiler.Compiler;
 
 public sealed class Optimizer
 {

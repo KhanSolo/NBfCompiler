@@ -1,3 +1,8 @@
+using NBfCompiler.IR;
+using NBfCompiler.Loggers;
+
+namespace NBfCompiler.Compiler;
+
 public sealed class Parser
 {
     private readonly IReadOnlyCollection<Token> _tokens;

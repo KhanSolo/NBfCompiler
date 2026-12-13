@@ -35,6 +35,10 @@ Section Headers     Описание секций
 Ошибки в соглашении о вызовах могут приводить к трудноуловимым падениям программы.
 */
 
+using NBfCompiler.Loggers;
+
+namespace NBfCompiler.PE;
+
 public sealed class PEWriter
 {
     public void Write(string outputFileName, byte[] machineCode)
