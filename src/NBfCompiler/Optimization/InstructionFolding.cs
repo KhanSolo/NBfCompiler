@@ -10,27 +10,37 @@ public sealed class InstructionFolding
         var result = instructions;
         int l = 0, r = 1;
         var prev = result[l];
-        while(r < result.Count)
+        while (r < result.Count)
         {
             var cur = result[r];
-            if(prev.Op == cur.Op)
+            if (prev.Op == cur.Op)
             {
-                // todo implement switch
-                if(cur.Op == OpCode.Add)
+                switch (cur.Op)
                 {
-                    prev = prev with { Operand = prev.Operand + cur.Operand };
-                    result[l] = prev;
+                    case OpCode.Add:
+                    case OpCode.MovePointer:
+                        prev = prev with { Operand = prev.Operand + cur.Operand };
+                        result[l] = prev;
+                        break;
                 }
             }
             else
             {
                 l++;
-                prev = result[l];
                 result[l] = cur;
+                prev = cur;
             }
             r++;
         }
-        result.RemoveRange(l+1, result.Count - (l+1));
+        result.RemoveRange(l + 1, result.Count - (l + 1));
+
+#if DEBUG
+        Console.WriteLine("------------------------");
+        Console.WriteLine("InstructionFolding:");
+        Console.WriteLine(string.Join(Environment.NewLine, result.Select(r => r.ToString())));
+        Console.WriteLine("------------------------");
+#endif
+
         return result;
     }
 }
