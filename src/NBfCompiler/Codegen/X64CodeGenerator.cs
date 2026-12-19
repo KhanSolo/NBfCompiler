@@ -1,10 +1,7 @@
 /*
+Generation of x86-64 machine code
 
-Генерация x86-64 машинного кода
-
-Здесь начинается самое интересное.
-
-Я бы выбрал следующую модель выполнения:
+I would pick up a next execution model:
 
     R12 — указатель на текущую ячейку Brainfuck.
     R13 — указатель на начало ленты.
@@ -18,16 +15,16 @@ Brainfuck       Идея машинного кода
 <               dec r12
 +               inc byte ptr [r12]
 -               dec byte ptr [r12]
-.               Вызов функции вывода
-,               Вызов функции ввода
+.               Output function call
+,               Input function call
 [               Проверка текущей ячейки и условный переход
 ]               Проверка текущей ячейки и обратный переход
 
-Важный момент: это не единственный вариант распределения регистров.
+Important: это не единственный вариант распределения регистров.
 Например, можно использовать RDI для указателя ленты,
 но тогда придётся учитывать соглашение о вызовах Windows x64.
 
-Как реализовать циклы
+How to implement loops:
 
 Возьмём программу:
 brainfuck
@@ -125,13 +122,24 @@ namespace NBfCompiler.Codegen;
 
 public sealed class X64CodeGenerator
 {
-    public byte[] Generate(IReadOnlyCollection<Instruction> instructions)
+    private readonly X64Assembler _assembler = new();
+
+    public byte[] Generate(List<Instruction> instructions)
     {
         using var _ = Logger.Measure();
 
-        var machineCode = new byte[0];
         // todo machine Code generation
- 
+        foreach (var instr in instructions)
+        {
+            switch (instr)
+            {
+                default:
+
+                    break;
+            }
+        }
+
+        var machineCode = _assembler.ToArray();
         return machineCode;
     }
 }

@@ -24,7 +24,9 @@ namespace NBfCompiler.Codegen;
 
 public sealed class X64Assembler
 {
-    public void Mov(Register r, int op) { }    
+    private readonly List<byte> result = new();
+
+    public void Mov(Register r, int op) { }
     public void Add(Register r, int op) { }
     public void Cmp(Register r, int op) { }
 
@@ -42,7 +44,7 @@ public sealed class X64Assembler
 
     public void Dec(Register register) { }
 
-    public void Ret() { }
+    public void Ret() => Emit(0xc3);
 
     public void Jmp(Label label)
     {
@@ -54,5 +56,7 @@ public sealed class X64Assembler
 
     public void Jne(Label label) { }
 
-    public byte[] ToArray() { return default; }
+    public byte[] ToArray() => [.. result];
+
+    private void Emit(byte opcode) => result.Add(opcode);
 }

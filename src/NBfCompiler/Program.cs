@@ -3,13 +3,13 @@
     ++++++++[>+++++++++.
 
     Lexer / Parser
-    Проверка команд и сопоставление скобок
+    Checking commands and braces match
 
     Intermediate Representation (IR)
-    Абстрактные инструкции Brainfuck
+    Abstract instructions Brainfuck
 
     Optimizer
-    Свертка операций и оптимизация циклов
+    Operations folding and cycles optimization
 
     x86-64 Code Generator
     Генерация байтов машинных инструкций
@@ -30,32 +30,34 @@ static class Program
 {
     static void Main(string[] args)
     {
-        if(args.Length != 1) {
+        if (args.Length != 1)
+        {
             Console.WriteLine("Usage: nbfcompiler <input>.bf");
             return;
         }
-        
+
         var inputFile = args[0];
-        if(!File.Exists(inputFile)) {
+        if (!File.Exists(inputFile))
+        {
             Console.WriteLine($"File not found: '{inputFile}'");
             return;
         }
         WriteLine("inputFile:", inputFile);
 
         var source = File.ReadAllText(inputFile);
-        WriteLine("source:", source);
+        //WriteLine("source:", source);
 
         var tokens = new Lexer(source).Tokenize();
-        WriteLine("tokens:", string.Join(Environment.NewLine, tokens.Select(t=>t.ToString())));
-      
+        //WriteLine("tokens:", string.Join(Environment.NewLine, tokens.Select(t => t.ToString())));
+
         var instructions = new Parser(tokens).Parse();
-        WriteLine("Parser instructions:", string.Join(Environment.NewLine, instructions.Select(t=>t.ToString())));
+        WriteLine("Parser instructions:", string.Join(Environment.NewLine, instructions.Select(t => t.ToString())));
 
         instructions = new Optimizer().Optimize(instructions);
-        WriteLine("Optimizer instructions:", string.Join(Environment.NewLine, instructions.Select(t=>t.ToString())));
+        WriteLine("Optimizer instructions:", string.Join(Environment.NewLine, instructions.Select(t => t.ToString())));
 
         var machineCode = new X64CodeGenerator().Generate(instructions);
-        WriteLine("X64CodeGenerator machineCode:", string.Join(' ', machineCode.Select(t=>t.ToString())));
+        WriteLine("X64CodeGenerator machineCode:", string.Join(' ', machineCode.Select(t => t.ToString())));
 
         new PEWriter().Write(
             "output.exe",
