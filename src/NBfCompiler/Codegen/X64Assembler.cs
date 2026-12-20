@@ -26,8 +26,40 @@ public sealed class X64Assembler
 {
     private readonly List<byte> result = new();
 
+    /// <summary>
+    /// Проверяет четвёртый бит номера регистра
+    /// Он определяет, нужен ли REX.R или REX.B.
+    /// </summary>
+    private static bool IsExtended(Register reg) => ((byte)reg & 0x08) != 0;
+
+    /// <summary>
+    /// Oставляет младшие три бита для полей REG и R/M в ModRM
+    /// </summary>
+    private static byte Low3Bits(Register reg) => (byte)((byte)reg & 0x07);
+
     // Register operations
-    public void Mov(Register dst, Register src) { }
+    public void Mov(Register dst, Register src)
+    {
+        // Алгоритм генерации:
+        // 1. Определить, нужен ли REX.R для исходного регистра.
+        // 2. Определить, нужен ли REX.B для регистра назначения.
+        // 3. Сформировать REX с W = 1.
+        // 4. Записать opcode 0x89.
+        // 5. Сформировать ModRM:
+        //    - MOD = 11;
+        //    - REG = младшие 3 бита исходного регистра;
+        //    - R/M = младшие 3 бита регистра назначения.
+
+        // Opcode 0x89: MOV r/m64, r64 (src идет в поле REG, dst — в R/M)
+
+        // Генерация REX
+        EmitRex(w: true, r: IsExtended(src), x: false, b: IsExtended(dst));
+        // Генерация opcode 0x89
+        Emit(0x89);
+        // Генерация ModRM
+        EmitModRM(mod: 0b11, reg: Low3Bits(src), rm: Low3Bits(dst));
+    }
+
     public void Mov(Register dst, int immediate) { }
 
     public void Add(Register dst, int immediate) { }

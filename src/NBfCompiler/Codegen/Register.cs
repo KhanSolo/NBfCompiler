@@ -1,7 +1,7 @@
 namespace NBfCompiler.Codegen;
 
 // These values ​​correspond directly to register codes in x86-64 machine instructions.
-public enum Register
+public enum Register : byte
 {
     Rax = 0,
     Rcx = 1,
@@ -12,8 +12,8 @@ public enum Register
     Rsi = 6,
     Rdi = 7,
 
-    R8  = 8,
-    R9  = 9,
+    R8 = 8,
+    R9 = 9,
     R10 = 10,
     R11 = 11,
     R12 = 12,
