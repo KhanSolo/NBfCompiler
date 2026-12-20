@@ -26,20 +26,11 @@ public sealed class X64Assembler
 {
     private readonly List<byte> result = new();
 
-    /// <summary>
-    /// Проверяет четвёртый бит номера регистра
-    /// Он определяет, нужен ли REX.R или REX.B.
-    /// </summary>
-    private static bool IsExtended(Register reg) => ((byte)reg & 0x08) != 0;
-
-    /// <summary>
-    /// Oставляет младшие три бита для полей REG и R/M в ModRM
-    /// </summary>
-    private static byte Low3Bits(Register reg) => (byte)((byte)reg & 0x07);
-
     // Register operations
     public void Mov(Register dst, Register src)
     {
+        ValidateRegister(dst);
+        ValidateRegister(src);
         // Алгоритм генерации:
         // 1. Определить, нужен ли REX.R для исходного регистра.
         // 2. Определить, нужен ли REX.B для регистра назначения.
@@ -60,9 +51,18 @@ public sealed class X64Assembler
         EmitModRM(mod: 0b11, reg: Low3Bits(src), rm: Low3Bits(dst));
     }
 
-    public void Mov(Register dst, int immediate) { }
+    public void Mov(Register dst, ulong immediate)
+    {
+        ValidateRegister(dst);
 
-    public void Add(Register dst, int immediate) { }
+    }
+
+    public void Add(Register dst, int immediate)
+    {
+        ValidateRegister(dst);
+
+    }
+
     public void Sub(Register dst, int immediate) { }
 
     public void Inc(Register register) { }
@@ -82,10 +82,7 @@ public sealed class X64Assembler
     // Function operations
     public void Call(Register register) { }
 
-    public Label CreateLabel()
-    {
-        return new();
-    }
+    public Label CreateLabel() => new();
 
     public void Bind(Label label)
     {
@@ -187,7 +184,6 @@ public sealed class X64Assembler
     // 01      2
     // 10      4
     // 11      8
-
     private void EmitSIB(
         byte scale,
         byte index,
@@ -200,5 +196,21 @@ public sealed class X64Assembler
         );
 
         Emit(value);
+    }
+
+    /// <summary>
+    /// Проверяет четвёртый бит номера регистра
+    /// Он определяет, нужен ли REX.R или REX.B.
+    /// </summary>
+    private static bool IsExtended(Register reg) => ((byte)reg & 0x08) != 0;
+
+    /// <summary>
+    /// Oставляет младшие три бита для полей REG и R/M в ModRM
+    /// </summary>
+    private static byte Low3Bits(Register reg) => (byte)((byte)reg & 0x07);
+
+    private static void ValidateRegister(Register reg)
+    {
+        if ((byte)reg > 15) throw new ArgumentOutOfRangeException(nameof(reg));
     }
 }
