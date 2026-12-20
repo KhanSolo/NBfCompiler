@@ -26,23 +26,39 @@ public sealed class X64Assembler
 {
     private readonly List<byte> result = new();
 
-    public void Mov(Register r, int op) { }
-    public void Add(Register r, int op) { }
+    // Register operations
+    public void Mov(Register dst, Register src) { }
+    public void Mov(Register dst, int immediate) { }
+
+    public void Add(Register dst, int immediate) { }
+    public void Sub(Register dst, int immediate) { }
+
+    public void Inc(Register register) { }
+    public void Dec(Register register) { }
+
+    // Memory operations
+    public void AddByte(Register address, int immediate) { }
+    public void SubByte(Register address, int immediate) { }
+
+    public void CmpByte(Register address, int immediate) { }
+    public void MovByte(Register address, int immediate) { }
+
+    // Control flow
+
     public void Cmp(Register r, int op) { }
+
+    // Function operations
+    public void Call(Register register) { }
 
     public Label CreateLabel()
     {
-        return new Label();
+        return new();
     }
 
     public void Bind(Label label)
     {
         // Устанавливаем текущую позицию метки
     }
-
-    public void Inc(Register register) { }
-
-    public void Dec(Register register) { }
 
     public void Ret() => Emit(0xc3);
 
@@ -59,4 +75,98 @@ public sealed class X64Assembler
     public byte[] ToArray() => [.. result];
 
     private void Emit(byte opcode) => result.Add(opcode);
+
+    //--------------------------------------
+    // REX занимает один байт, то есть 8 бит.
+    // Бит:  7 6 5 4 3 2 1 0
+    //       0 1 0 0 W R X B
+
+    // Первые четыре бита всегда равны 0100
+    // Оставшиеся четыре бита определяются параметрами:
+
+    // Параметр    Значение
+    // W           Использовать 64-битный операнд
+    // R           Расширить поле REG в ModRM
+    // X           Расширить поле INDEX в SIB
+    // B           Расширить поле R/M в ModRM или BASE в SIB
+    private void EmitRex(
+        bool w,
+        bool r,
+        bool x,
+        bool b)
+    {
+        // если все четыре параметра равны false, получится 0x40.
+        // Обычно такой REX-префикс не нужен, поэтому в дальнейшем
+        // стоит добавить проверку и не генерировать его без необходимости.
+        if (!w && !r && !x && !b) return;
+
+        byte rex = 0x40;
+
+        if (w) rex |= 0x08;
+        if (r) rex |= 0x04;
+        if (x) rex |= 0x02;
+        if (b) rex |= 0x01;
+
+        Emit(rex);
+    }
+
+    //--------------------------------------
+    // Структура ModRM
+    // MOD     REG     R/M
+    // 2 бита  3 бита  3 бита
+    // Всего 8 бит (1 байт)
+    private void EmitModRM(
+        byte mod,
+        byte reg,
+        byte rm)
+    {
+        if (mod > 3) throw new ArgumentOutOfRangeException(nameof(mod));
+        if (reg > 7) throw new ArgumentOutOfRangeException(nameof(reg));
+        if (rm > 7) throw new ArgumentOutOfRangeException(nameof(rm));
+
+        byte value = (byte)(
+            (mod << 6) |
+            (reg << 3) |
+            rm
+        );
+
+        Emit(value);
+    }
+
+    //--------------------------------------
+    // EmitSIB - формирование адреса памяти
+    // SIB тоже занимает один байт.
+
+    // Структура:
+    // SIB (Scale-Index-Base)
+
+    // SCALE   INDEX   BASE
+    // 2 бита  3 бита  3 бита
+
+    // Назначение полей:
+    //     SCALE - множитель индексного регистра.
+    //     INDEX - индексный регистр.
+    //     BASE - базовый регистр.
+
+    // SCALE имеет следующие значения:
+
+    // Биты    Множитель
+    // 00      1
+    // 01      2
+    // 10      4
+    // 11      8
+
+    private void EmitSIB(
+        byte scale,
+        byte index,
+        byte bas)
+    {
+        byte value = (byte)(
+            (scale << 6) |
+            (index << 3) |
+            bas
+        );
+
+        Emit(value);
+    }
 }
