@@ -1,6 +1,5 @@
 ﻿using NBfCompiler.Compiler;
 using NBfCompiler.IR;
-using Xunit;
 
 namespace NBfCompiler.Tests;
 
@@ -33,7 +32,7 @@ public sealed class ParserTests
 
         Assert.Equal(expected, instructions);
     }
-    
+
     [Fact]
     public void Parse_AllCommandsWithComments_ReturnsExpectedInstructions()
     {
@@ -200,5 +199,4 @@ public sealed class ParserTests
         Assert.Equal(4, instructions[2].JumpTarget);
         Assert.Equal(2, instructions[4].JumpTarget);
     }
-
 }

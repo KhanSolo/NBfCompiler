@@ -1,7 +1,5 @@
-using NBfCompiler.Compiler;
 using NBfCompiler.IR;
 using NBfCompiler.Optimization;
-using Xunit;
 
 namespace NBfCompiler.Tests;
 

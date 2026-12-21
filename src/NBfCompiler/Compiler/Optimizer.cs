@@ -39,16 +39,17 @@ namespace NBfCompiler.Compiler;
 public sealed class Optimizer
 {
     readonly InstructionFolding _folding = new();
+    readonly DeadCodeElimination _elimination = new();
     readonly ZeroingLoopOptimization _zeroLoop = new();
     readonly JumpTargetResolver _jumpResolver = new();
 
     public List<Instruction> Optimize(List<Instruction> instructions)
     {
         using var _ = Logger.Measure();
-        // todo
+
         var result = instructions;
         result = _folding.Optimize(result);
-        // DeadCodeElimination.Eliminate(result);
+        result = _elimination.Eliminate(result);
         result = _zeroLoop.Optimize(result);
         result = _jumpResolver.Resolve(result);
 

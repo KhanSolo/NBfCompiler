@@ -1,6 +1,4 @@
 using NBfCompiler.Compiler;
-using NBfCompiler.IR;
-using Xunit;
 
 namespace NBfCompiler.Tests;
 
