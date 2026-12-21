@@ -57,16 +57,42 @@ public sealed class X64Assembler
 
     }
 
+    // Memory → register
+    public void Mov(Register dst, MemoryOperand src)
+    {
+        ValidateRegister(dst);
+
+    }
+
+    public void Mov(MemoryOperand dst, Register src)
+    {
+        ValidateRegister(src);
+
+    }
+
     public void Add(Register dst, int immediate)
     {
         ValidateRegister(dst);
 
     }
 
-    public void Sub(Register dst, int immediate) { }
+    public void Sub(Register dst, int immediate)
+    {
+        ValidateRegister(dst);
 
-    public void Inc(Register register) { }
-    public void Dec(Register register) { }
+    }
+
+    public void Inc(Register register)
+    {
+        ValidateRegister(register);
+
+    }
+
+    public void Dec(Register register)
+    {
+        ValidateRegister(register);
+
+    }
 
     // Memory operations
     public void AddByte(Register address, int immediate) { }
@@ -80,7 +106,11 @@ public sealed class X64Assembler
     public void Cmp(Register r, int op) { }
 
     // Function operations
-    public void Call(Register register) { }
+    public void Call(Register register)
+    {
+        ValidateRegister(register);
+
+    }
 
     public Label CreateLabel() => new();
 

@@ -2,7 +2,7 @@ namespace NBfCompiler.IR;
 
 public enum OpCode
 {
-    Nop         = 0,
+    Nop = 0,
     // >         Increase pointer
     // <         Decrease pointer
     MovePointer,
@@ -21,5 +21,9 @@ public enum OpCode
     LoopStart,
 
     // ]         Loop end
-    LoopEnd
+    LoopEnd,
+
+    // MovByte(R12, 0)
+    // "mov byte [r12], 0"
+    ClearCell,
 }
