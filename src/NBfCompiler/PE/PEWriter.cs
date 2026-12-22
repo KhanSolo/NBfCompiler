@@ -70,7 +70,8 @@ public sealed class PEWriter
         const int fileAlignment = 0x200;
         const int sectionAlignment = 0x1000;
         const ulong imageBase = 0x140000000;
-        const int peHeaderOffset = 0x3C;
+        //const int peHeaderOffset = 0x3C; old
+        const int peHeaderOffset = 0x40;
 
         // Build .text content: pad machineCode to fileAlignment
         int textRawSize = Align(machineCode.Length, fileAlignment);
@@ -100,20 +101,24 @@ public sealed class PEWriter
         bw.Write((ushort)0x0022);            // Characteristics: exe, large addr aware
 
         // --- Optional Header PE32+ ---
-        bw.Write((ushort)0x20B);              // Magic
-        bw.Write((byte)0); bw.Write((byte)0); // linker versions
-        bw.Write((uint)textRawSize);          // SizeOfCode
-        bw.Write((uint)0); bw.Write((uint)0); // init/uninit data
-        bw.Write((uint)entryPointRva);       // AddressOfEntryPoint
-        bw.Write((uint)textRva);             // BaseOfCode
-        bw.Write((ulong)imageBase);          // ImageBase
-        bw.Write((uint)sectionAlignment);    // SectionAlignment
-        bw.Write((uint)fileAlignment);       // FileAlignment
+        bw.Write((ushort)0x20B);                // Magic
+        bw.Write((byte)0); bw.Write((byte)0);   // linker versions
+        bw.Write((uint)textRawSize);            // SizeOfCode
+        bw.Write((uint)0); bw.Write((uint)0);   // init/uninit data
+        bw.Write((uint)entryPointRva);          // AddressOfEntryPoint
+        bw.Write((uint)textRva);                // BaseOfCode
+        bw.Write((ulong)imageBase);             // ImageBase
+        bw.Write((uint)sectionAlignment);       // SectionAlignment
+        bw.Write((uint)fileAlignment);          // FileAlignment
         bw.Write((ushort)6); bw.Write((ushort)0); // OS version
         bw.Write((ushort)0); bw.Write((ushort)0); // image version
         bw.Write((ushort)6); bw.Write((ushort)0); // subsystem version
-        bw.Write((uint)0);                   // Win32VersionValue
-        bw.Write((uint)Align(headersSize + textRawSize, sectionAlignment)); // SizeOfImage
+        bw.Write((uint)0);                      // Win32VersionValue
+
+        //bw.Write((uint)Align(headersSize + textRawSize, sectionAlignment)); // SizeOfImage
+        uint sizeOfImage = (uint)(textRva + Align(textVirtualSize, sectionAlignment));
+        bw.Write(sizeOfImage); // SizeOfImage
+
         bw.Write((uint)headersSize);         // SizeOfHeaders
         bw.Write((uint)0);                   // CheckSum
         bw.Write((ushort)3);                 // Subsystem: console
