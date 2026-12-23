@@ -1,7 +1,7 @@
 using NBfCompiler.IR;
 using NBfCompiler.Optimization;
 
-namespace NBfCompiler.Tests;
+namespace NBfCompiler.Tests.Optimization;
 
 public sealed class DeadCodeEliminationTests
 {
