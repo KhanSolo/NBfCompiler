@@ -139,6 +139,8 @@ public sealed class X64CodeGenerator
             }
         }
 
+        _assembler.Ret();
+
         var machineCode = _assembler.ToArray();
         return machineCode;
     }
