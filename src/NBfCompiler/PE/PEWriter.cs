@@ -23,7 +23,7 @@ public sealed class PEWriter
         const int fileAlignment = 0x200;
         const int sectionAlignment = 0x1000;
         const ulong imageBase = 0x140000000;
-        const int peHeaderOffset = 0x40; // Исправлено с 0x3C на 0x40
+        const int peHeaderOffset = 0x40; // Исправлено 0x40
 
         // 1. Расчет размеров и RVA для .text
         int textVirtualSize = machineCode.Length;
@@ -50,7 +50,9 @@ public sealed class PEWriter
 
         // --- DOS Header ---
         bw.Write((ushort)0x5A4D);            // MZ
-        bw.Write(new byte[0x3A]);            // padding до 0x3C
+        var dosHdr = new byte[0x3A];
+
+        bw.Write(dosHdr);                   // padding до 0x3C
         bw.Write((uint)peHeaderOffset);      // e_lfanew = 0x40
 
         // --- PE Signature ---
@@ -58,8 +60,8 @@ public sealed class PEWriter
 
         // --- COFF Header ---
         bw.Write((ushort)0x8664);            // Machine: x64
-        bw.Write((ushort)2);                 // NumberOfSections: 2 (.text и .idata)
-        bw.Write((uint)0);                   // TimeDateStamp
+        bw.Write((ushort)0x02);              // NumberOfSections: 2 (.text и .idata)
+        bw.Write((uint)0x6684a290);          // TimeDateStamp
         bw.Write((uint)0);                   // PointerToSymbolTable
         bw.Write((uint)0);                   // NumberOfSymbols
         bw.Write((ushort)240);               // SizeOfOptionalHeader

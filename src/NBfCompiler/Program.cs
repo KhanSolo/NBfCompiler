@@ -30,9 +30,9 @@ static class Program
 {
     static void Main(string[] args)
     {
-        if (args.Length != 1)
+        if (!(args.Length == 1 || args.Length == 2))
         {
-            Console.WriteLine("Usage: nbfcompiler <input>.bf");
+            Console.WriteLine("Usage: nbfcompiler <input>.bf [output.exe]");
             return;
         }
 
@@ -59,8 +59,11 @@ static class Program
         var machineCode = new X64CodeGenerator().Generate(instructions);
         WriteLine("X64CodeGenerator machineCode:", string.Join(' ', machineCode.Select(t => t.ToString())));
 
+        string outputFileName = args.Length == 2
+                                ? args[1]
+                                : "output.exe";
         new PEWriter().Write(
-            "output.exe",
+            outputFileName,
             machineCode
         );
     }
